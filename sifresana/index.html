@@ -166,7 +166,7 @@ button.sec{background:var(--card);color:var(--ink);border:1px solid #bfb08a}
 .head{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .idcard{display:grid;grid-template-columns:116px 1fr;gap:18px;align-items:start}
 .photo{width:116px;height:140px;border:2px solid var(--line);background:var(--card2);border-radius:3px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.photo svg{width:96px}
+.photo img{height:126px;width:auto;image-rendering:pixelated;image-rendering:crisp-edges;margin-bottom:6px}
 .idf label{margin-bottom:4px}.idf input{width:100%;font-size:20px;border-radius:4px}
 .idno{font:700 13px "Courier New",Courier,monospace;color:var(--mute);margin-top:8px}
 @media (max-width:520px){.idcard{grid-template-columns:1fr}.photo{display:none}}
@@ -960,7 +960,7 @@ function viewStart(){
   var idNo=el('div',{class:'idno'},'Aģenta Nr. —');
   nameIn.addEventListener('input',function(){var v=nameIn.value.trim();idNo.textContent='Aģenta Nr. '+(v?String(xmur3('id|'+normName(v))()%9000+1000):'—');});
   if(S.name)idNo.textContent='Aģenta Nr. '+String(xmur3('id|'+normName(S.name))()%9000+1000);
-  var photo=el('div',{class:'photo',html:'<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M20 44h60l-6-22c-2-7-8-10-24-10s-22 3-24 10z" fill="#1d2433"/><rect x="10" y="42" width="80" height="7" rx="3" fill="#1d2433"/><ellipse cx="50" cy="62" rx="20" ry="17" fill="#c9b99a"/><rect x="33" y="57" width="34" height="8" rx="3" fill="#1d2433"/><path d="M8 110c4-26 20-34 42-34s38 8 42 34z" fill="#8a6d3b"/><path d="M42 78l8 14 8-14" fill="#fffefa"/></svg>'});
+  var photo=el('div',{class:'photo',html:'<img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAxCAYAAABQxxDJAAACq0lEQVR42u2YP2r7MBTHvzbac4TeoATsqcMP0qngsXsJppAjZOvQLUcwFGO6dzR0aiBDJg+hN/ARcgJ1aJ5/sixLerabZqjAJFFk6aP3vu/pTyClxJASBIH3i1LKwKedGAqSzmes9j5AYghI8XjNeudf7AcUcN3EcQ/XXYI7MMc9Pv2pgL2W4epiaMkPxwbICoMzFSeMDe7j7Zk94O39k1M7YsyM1AFUwL5654Q50TSF62wRFXJAlsmNdbau+mVyY51QqA5GTx/IQ3rXOzD97qsHgIf0zgokaLAsy9jp++PtGbf3T0YAU72rhAQSRVHzZFnmrQ8akERLn0MiTviKjuBcurD9/5q/oyj340NbBVK141tcIAAgaBBVM6vVynsPMja3dCyjzpqzGfIJa5aAdQAbiJQyKMo9XvN3p3W4LmIlvXNYR+ip3pVjdJfaxEwW9LFKK+mps3LlmHQ+Q17unTMtTm3S+azTpwlO9Pncts/dVTUAYLtJsFiXve3U/9X+dlVt9ECo+9zl911VIz8csd0kTV1VVaiqqvOdgPLDsZnA9wb9ymgt4RMN7Z3+FYAai3WJ7SbBdpMgjuMWQBzHDexiXSKdz07vdftRLST61pnly2dXAydT60B9RQehPvV+CIiV9OjMZHKVXTN1A0RjmYCEHrKuEPQFMQHpY+lBEnLPxCQ+NYpIN7pebJqZLAObgHw08yMwPkBckEGnA93PpCFTltZBli+f/w9shiw/6tykRoMK5GsR/aw1yapNLuOAmJJsOMZFXQvBClI8XluPyQK/VEyJ9tdgTHktxAUVMUQv+iJq0lJfG9KNc3PlW3wuGLmXkBfnpj+YH4ehdce0Q5x8oXQdX1r3uYy2gywjpQzoAYAoilr1pramdpPc6Z2jjL7ttM2U2/6iLPMFrIYGRyfXhMcAAAAASUVORK5CYII=">'});
   app.appendChild(el('h1',{class:'head'},'Spiegu akadēmija',el('span',{class:'stamp'},'SLEPENI')));
   if(CFG.label)app.appendChild(el('p',{class:'sub'},'Variants: '+CFG.label));
   app.appendChild(el('p',{class:'sub'},'Atšifrē ziņojumus, risini mīklas un atver seifu. Katram aģentam ir savi uzdevumi — norakstīt neizdosies.'));
