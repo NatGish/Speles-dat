@@ -32,6 +32,11 @@ h1{font-size:34px;margin:0 0 6px}
 #big{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:30px;z-index:9}
 #bigT{font-size:30px;font-weight:700;color:#5d6b82}
 #bigL{font:800 clamp(28px,5.2vw,80px) Consolas,monospace;text-align:center;word-break:break-all;color:#1d2433}
+.help{border-color:#f0d58a;background:#fffaf0}
+.help h3{margin:16px 0 4px;font-size:18px}
+.help ol,.help ul{margin:4px 0;padding-left:24px}
+.help li{margin:3px 0}
+.help code{background:#eef3f9;padding:1px 6px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -103,6 +108,28 @@ h1{font-size:34px;margin:0 0 6px}
     <div class="row"><input class="link" readonly><button class="btn cp">Kopēt</button><button class="btn gh bg">Rādīt lielu</button><a class="btn gh op" target="_blank">Atvērt</a></div>
     <div class="note"></div>
   </div>
+  <div class="card help" id="palidziba">
+    <h2>❓ Ja kaut kas nedarbojas</h2>
+    <h3>Jaunā spēle vai izmaiņas neparādās vietnē (saite nav atrodama — 404)</h3>
+    <div class="d">Pēc katras izmaiņas GitHub vietni atjauno pats, parasti 1–5 minūšu laikā. Dažreiz atjaunošana iestrēgst rindā.</div>
+    <ol>
+      <li>Atveriet <b>github.com/NatGish/Speles-dat</b> un augšā izvēlieties cilni <b>Actions</b>.</li>
+      <li>Nospiediet uz augšējās rindas <b>pages build and deployment</b>.</li>
+      <li>Ja tā ilgi gaida (dzeltens aplis, «Queued»), nospiediet <b>Cancel workflow</b>, pagaidiet minūti un nospiediet <b>Re-run all jobs</b>.</li>
+      <li>Ja tur ir sarkans krustiņš, nospiediet <b>Re-run all jobs</b>.</li>
+      <li>Ja cilnē Actions nekā nav: <b>Settings → Pages</b>, laukā «Branch» jābūt <code>main</code> un <code>/ (root)</code>, tad <b>Save</b>.</li>
+    </ol>
+    <div class="d">Saitē jābūt tieši <code>Speles-dat</code> — ar lielo <b>S</b> un defisi.</div>
+    <h3>🕵️ Spiegu akadēmija: PIN kods</h3>
+    <div class="d">Skolotājas panelim (<code>sifresana/#skolotaja</code>) PIN kods vēl nav iestatīts. Skolēns, kurš pats pievienos adresei <code>#skolotaja</code>, varēs redzēt atbildes. Lai iestatītu PIN, izdomājiet to un palūdziet Claude to iebūvēt failā vietnē.</div>
+    <h3>🕵️ Spiegu akadēmija: savi vārdi un attēli</h3>
+    <ol>
+      <li>Atveriet skolotājas paneli, ievadiet vārdus un uzzīmējiet attēlus.</li>
+      <li>Pašā lejā nospiediet <b>⬇ Lejupielādēt spēles failu ar šiem iestatījumiem</b>.</li>
+      <li>Nosūtiet lejupielādēto failu Claude: tas to ieliks vietnē mapē <code>sifresana</code>.</li>
+    </ol>
+    <div class="d">Bez tā vietnē paliek standarta vārdi un attēli.</div>
+  </div>
 </div>
 
 <div id="big" hidden><div id="bigT">Atveriet šo saiti:</div><div id="bigL"></div><button class="btn gh" id="bigX" style="font-size:20px">Aizvērt</button></div>
@@ -119,7 +146,7 @@ const base=location.origin+location.pathname.replace(/index\.html$/,'');
 const teacher=/skolotaj/i.test(location.hash);
 document.getElementById(teacher?'tch':'kid').hidden=false;
 addEventListener('hashchange',()=>location.reload());
-document.querySelectorAll('.card').forEach(card=>{
+document.querySelectorAll('.card[data-g]').forEach(card=>{
   const g=card.dataset.g,opt=card.querySelector('.opt'),inp=card.querySelector('.link'),note=card.querySelector('.note'),op=card.querySelector('.op');
   if(opt){const p=opt.dataset.p,list=OPTS[opt.dataset.o||p],sel=CFG[g]||list.map((_,i)=>i+1);
     opt.innerHTML=list.map((n,i)=>`<label><input type="checkbox" value="${i+1}"${sel.includes(i+1)?' checked':''}>${i+1}. ${n}</label>`).join('');
