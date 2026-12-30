@@ -10,3 +10,4 @@ Skolotājas lapa: https://natgish.github.io/Speles-dat/#skolotaja (iestatījumi 
 | Ziemassvētku datorikas izaicinājums | https://natgish.github.io/Speles-dat/egle/ |
 | Zoodārzs — SQL | https://natgish.github.io/Speles-dat/zoodarzs/ |
 | SQL detektīvs | https://natgish.github.io/Speles-dat/sql-detektivs/ |
+| Spiegu akadēmija | https://natgish.github.io/Speles-dat/sifresana/ (skolotājai: `#skolotaja` saites beigās) |

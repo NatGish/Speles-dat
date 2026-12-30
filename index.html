@@ -60,6 +60,17 @@ h1{font-size:34px;margin:0 0 6px}
     <div class="note"></div>
   </div>
 
+  <div class="card" data-g="sifresana">
+    <h2>🕵️ Spiegu akadēmija</h2>
+    <div class="d">Šifrēšana un kodēšana: Cēzara šifrs, binārais kods, attēli no 0 un 1. Katram skolēnam savi uzdevumi. Skolēni redz tikai atzīmētos līmeņus.</div>
+    <div class="lbl">Līmeņi</div>
+    <div class="opt" data-p="l" data-o="sl"></div>
+    <div class="lbl">Saite skolēniem</div>
+    <div class="row"><input class="link" readonly><button class="btn cp">Kopēt</button><button class="btn gh bg">Rādīt lielu</button><a class="btn gh op" target="_blank">Atvērt</a></div>
+    <div class="note"></div>
+    <div class="tline row"><a class="btn gr" href="sifresana/#skolotaja" target="_blank">Skolotājas panelis: atbildes, vārdi, attēli →</a></div>
+  </div>
+
   <div class="card" data-g="virtuve">
     <h2>🛒 Virtuve</h2>
     <div class="d">Veikals un virtuve. Skolēni redz tikai atzīmētās receptes.</div>
@@ -99,6 +110,7 @@ h1{font-size:34px;margin:0 0 6px}
 <script>
 const OPTS={
   l:['Secība','Cikls ar skaitu','Cikls ar nosacījumu','Zarošanās','Mainīgie','Mainīgie un zarošanās','Mainīgie un cikli'],
+  sl:['Jauniņais (5.–6. kl.)','Aģents (7. kl.)','Šifru meistars (8.–9. kl.)'],
   r:['Pankūkas','Kāpostu zupa','Svaigi salāti','Vista ar rīsiem','Makaroni ar sieru','Augļu salāti','Omlete','Gaļa ar kartupeļiem']};
 const KEY='speles:skolotaja';
 let CFG={};try{CFG=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
@@ -109,12 +121,12 @@ document.getElementById(teacher?'tch':'kid').hidden=false;
 addEventListener('hashchange',()=>location.reload());
 document.querySelectorAll('.card').forEach(card=>{
   const g=card.dataset.g,opt=card.querySelector('.opt'),inp=card.querySelector('.link'),note=card.querySelector('.note'),op=card.querySelector('.op');
-  if(opt){const p=opt.dataset.p,list=OPTS[p],sel=CFG[g]||list.map((_,i)=>i+1);
+  if(opt){const p=opt.dataset.p,list=OPTS[opt.dataset.o||p],sel=CFG[g]||list.map((_,i)=>i+1);
     opt.innerHTML=list.map((n,i)=>`<label><input type="checkbox" value="${i+1}"${sel.includes(i+1)?' checked':''}>${i+1}. ${n}</label>`).join('');
     opt.onchange=()=>{CFG[g]=[...opt.querySelectorAll('input:checked')].map(c=>+c.value);save();upd()}}
   const upd=()=>{let u=base+g+'/';if(opt){const ch=[...opt.querySelectorAll('input:checked')].map(c=>c.value);
       if(!ch.length){inp.value='';note.style.color='#cf3b3b';note.textContent='Atzīmējiet vismaz vienu.';if(op)op.removeAttribute('href');return}
-      if(ch.length<OPTS[opt.dataset.p].length)u+='?'+opt.dataset.p+'='+ch.join(',')}
+      if(ch.length<OPTS[opt.dataset.o||opt.dataset.p].length)u+='?'+opt.dataset.p+'='+ch.join(',')}
     inp.value=u;note.textContent='';if(op)op.href=u};
   upd();
   card.querySelector('.cp').onclick=async()=>{if(!inp.value)return;let ok=false;
