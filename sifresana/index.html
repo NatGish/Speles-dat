@@ -147,6 +147,50 @@ input.sl.bad{border-color:var(--bad);color:var(--bad)}
 .code{font:700 26px ui-monospace,Consolas,monospace;color:var(--acct);word-break:break-word;margin:10px 0}
 table.t{border-collapse:collapse;width:100%;font-size:14px}
 table.t td,table.t th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+/* ===== aģenta dosjē ===== */
+:root{--bg:#e2cf9c;--card:#fffefa;--card2:#f6f0de;--ink:#1d2433;--mute:#5e584a;--line:#d9ccab;--fld:#fffdf4;--acc:#ffd84d;--acct:#1f3a8a;--blue:#1f3a8a;--stamp:#c8102e}
+body{background:radial-gradient(900px 500px at 15% -5%,#ecdcae 0,var(--bg) 70%) fixed}
+h1,h2,h3,.lvl .ln,.bl,.bn,.code{font-family:"Courier New",Courier,monospace}
+h1{font-size:34px;letter-spacing:-.01em}
+.card,.bar{border-radius:4px;border-color:var(--line);box-shadow:0 1px 0 #d5c595,0 3px 0 #efe6cc,0 4px 0 #cdbb88}
+button{background:var(--blue);color:#fff;border-radius:8px}
+button.sec{background:var(--card);color:var(--ink);border:1px solid #bfb08a}
+.tile,.lb,.bit,.px,.keys button{border-radius:6px}
+.tile{background:var(--fld);color:var(--ink)}
+.bit{background:var(--fld);color:var(--mute)}.bit.on,.tg button.on{background:var(--acc);color:#111}
+.lvl{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:4px}
+.lvl.on{border-color:var(--blue);background:#eef2fb}
+.lvl .lt{color:var(--blue)}
+.hint{background:#fff7c8;border-color:#ead67a;color:#5c4700;border-radius:4px}
+.stamp{display:inline-block;border:3px solid var(--stamp);color:var(--stamp);font:700 20px "Courier New",Courier,monospace;letter-spacing:.14em;padding:2px 12px 0;border-radius:6px;transform:rotate(-7deg);opacity:.85;vertical-align:middle;margin-left:14px}
+.head{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.idcard{display:grid;grid-template-columns:116px 1fr;gap:18px;align-items:start}
+.photo{width:116px;height:140px;border:2px solid var(--line);background:var(--card2);border-radius:3px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.photo svg{width:96px}
+.idf label{margin-bottom:4px}.idf input{width:100%;font-size:20px;border-radius:4px}
+.idno{font:700 13px "Courier New",Courier,monospace;color:var(--mute);margin-top:8px}
+@media (max-width:520px){.idcard{grid-template-columns:1fr}.photo{display:none}}
+/* sejfs augšā */
+.safe{display:flex;align-items:center;gap:8px}
+.safe .door{width:30px;height:30px}
+.lock{width:28px;height:34px;display:block}
+.lock .sh{fill:none;stroke-width:4;stroke-linecap:round;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.lock .bd{stroke-width:2}
+.lock.locked .sh{stroke:#9b927c}.lock.locked .bd{fill:#d8cfb6;stroke:#9b927c}
+.lock.cur .sh{stroke:var(--blue)}.lock.cur .bd{fill:var(--acc);stroke:var(--blue)}
+.lock.open .sh{stroke:var(--ok);transform:translate(7px,-6px) rotate(18deg);transform-box:fill-box;transform-origin:0% 100%}.lock.open .bd{fill:var(--ok);stroke:var(--ok)}
+.lock text{font:700 11px system-ui,sans-serif;text-anchor:middle}
+/* lielais seifs beigās */
+.vault{position:relative;width:min(100%,560px);margin:12px auto 6px;perspective:1100px}
+.vault .inside{background:#e9edf1;border:10px solid #8a8f99;border-radius:10px;padding:26px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 3px 14px rgba(40,50,70,.35)}
+.vault .inside .mute{color:#4b5563}
+.vault .code{color:var(--blue);margin:6px 0 0}
+.vault .vdoor{position:absolute;inset:0;border-radius:10px;background:linear-gradient(135deg,#a9aeb8,#7c818b);border:4px solid #5f646d;transform-origin:left center;transition:transform 1.2s cubic-bezier(.5,0,.3,1) .35s;display:flex;align-items:center;justify-content:center;backface-visibility:hidden}
+.vault.open .vdoor{transform:rotateY(-108deg)}
+.vdoor .wheel{width:96px;height:96px;transition:transform 1s ease-out}
+.vault.open .wheel{transform:rotate(300deg)}
+.final .stamp{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.vault .vdoor{display:none}.lock .sh,.vdoor .wheel{transition:none}}
 [hidden]{display:none!important}
 #pause{display:none;position:fixed;inset:0;background:rgba(238,243,249,.97);z-index:50;align-items:center;justify-content:center;text-align:center}
 #pause.on{display:flex}
@@ -868,6 +912,23 @@ document.addEventListener('selectstart',function(e){if(TEACH())return;var x=e.ta
 var S={name:'',level:ALLOW?ALLOW[0]:1,idx:0,score:0,answers:[]};
 try{S.name=localStorage.getItem('sa_name')||'';}catch(e){}
 
+function saveS(view,extra){
+  if(TEACH())return;
+  var o={v:1,label:CFG.label,view:view,name:S.name,level:S.level,idx:S.idx,score:S.score,answers:S.answers,t0:S.t0,elapsed:S.elapsed};
+  if(extra)for(var k in extra)o[k]=extra[k];
+  try{localStorage.setItem('sa_state',JSON.stringify(o));}catch(e){}
+}
+function clearS(){try{localStorage.removeItem('sa_state');}catch(e){}}
+function resume(){
+  var o;try{o=JSON.parse(localStorage.getItem('sa_state')||'null');}catch(e){o=null;}
+  if(!o||o.v!==1||o.label!==CFG.label||!o.name||!allowed(o.level)||!LEVELS[o.level-1])return false;
+  var L=LEVELS[o.level-1];if(!(o.idx>=0&&o.idx<L.missions.length))return false;
+  S.name=o.name;S.level=o.level;S.idx=o.idx;S.score=o.score||0;S.answers=o.answers||[];S.t0=o.t0||Date.now();S.elapsed=o.elapsed==null?null:o.elapsed;
+  S.cur=(o.view==='m')?{idx:o.idx,tries:o.tries||0,hints:o.hints||0}:null;
+  if(o.view==='f')viewFinal();else viewMission();
+  started=true;outEv();
+  return true;
+}
 function build(name,level,i){
   var ms=LEVELS[level-1].missions,k=0;
   for(var j=0;j<i;j++)if(ms[j].pic)k++;
@@ -877,6 +938,7 @@ function build(name,level,i){
 function signature(name,level,score){var v=xmur3('sig|'+normName(name)+'|'+level+'|'+score)()%10000;var s=String(v);while(s.length<4)s='0'+s;return s;}
 
 function viewStart(){
+  clearS();S.cur=null;
   app.innerHTML='';
   var nameIn=el('input',{type:'text',placeholder:'Piemēram: Anna Bērziņa',maxlength:'40'});
   nameIn.value=S.name;
@@ -895,10 +957,14 @@ function viewStart(){
     S.idx=0;S.score=0;S.answers=[];S.t0=Date.now();S.elapsed=null;fs();started=true;viewMission();
   }
   nameIn.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
-  app.appendChild(el('h1',{},'🕵️ Spiegu akadēmija'));
+  var idNo=el('div',{class:'idno'},'Aģenta Nr. —');
+  nameIn.addEventListener('input',function(){var v=nameIn.value.trim();idNo.textContent='Aģenta Nr. '+(v?String(xmur3('id|'+normName(v))()%9000+1000):'—');});
+  if(S.name)idNo.textContent='Aģenta Nr. '+String(xmur3('id|'+normName(S.name))()%9000+1000);
+  var photo=el('div',{class:'photo',html:'<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M20 44h60l-6-22c-2-7-8-10-24-10s-22 3-24 10z" fill="#1d2433"/><rect x="10" y="42" width="80" height="7" rx="3" fill="#1d2433"/><ellipse cx="50" cy="62" rx="20" ry="17" fill="#c9b99a"/><rect x="33" y="57" width="34" height="8" rx="3" fill="#1d2433"/><path d="M8 110c4-26 20-34 42-34s38 8 42 34z" fill="#8a6d3b"/><path d="M42 78l8 14 8-14" fill="#fffefa"/></svg>'});
+  app.appendChild(el('h1',{class:'head'},'Spiegu akadēmija',el('span',{class:'stamp'},'SLEPENI')));
   if(CFG.label)app.appendChild(el('p',{class:'sub'},'Variants: '+CFG.label));
   app.appendChild(el('p',{class:'sub'},'Atšifrē ziņojumus, risini mīklas un atver seifu. Katram aģentam ir savi uzdevumi — norakstīt neizdosies.'));
-  app.appendChild(el('div',{class:'card'},el('label',{},'Aģenta vārds'),nameIn,el('label',{style:'margin-top:14px'},'Izvēlies līmeni'),levelBox,err,el('button',{onclick:go},'Sākt misiju →')));
+  app.appendChild(el('div',{class:'card'},el('div',{class:'idcard'},photo,el('div',{class:'idf'},el('label',{},'Aģenta vārds'),nameIn,idNo)),el('label',{style:'margin-top:16px'},'Izvēlies līmeni'),levelBox,err,el('button',{onclick:go},'Sākt misiju')));
 }
 
 function viewMission(){
@@ -906,8 +972,13 @@ function viewMission(){
   var m=build(S.name,S.level,S.idx);
   var tries=0,hints=0,done=false;
   app.innerHTML='';
-  var dots=el('div',{class:'dots'});
-  L.missions.forEach(function(_,i){dots.appendChild(el('span',{class:'dot'+(i<S.idx?' ok':(i===S.idx?' cur':''))},i+1));});
+  var dots=el('div',{class:'safe',title:'Seifs: katra misija atver vienu slēdzeni'});
+  dots.appendChild(el('span',{html:'<svg class="door" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="3" fill="#8a8f99" stroke="#5f646d" stroke-width="2"/><circle cx="15" cy="15" r="6" fill="none" stroke="#2b2f38" stroke-width="2.5"/><path d="M15 9v12M9 15h12" stroke="#2b2f38" stroke-width="2"/></svg>'}));
+  var locks=L.missions.map(function(_,i){
+    var c=i<S.idx?'open':(i===S.idx?'cur':'locked');
+    var s=el('span',{html:'<svg class="lock '+c+'" viewBox="0 0 28 34" aria-label="slēdzene '+(i+1)+'"><path class="sh" d="M7 15V10a7 7 0 0 1 14 0v5"/><rect class="bd" x="3" y="15" width="22" height="17" rx="3"/><text x="14" y="28" fill="'+(c==='locked'?'#6f6853':(c==='cur'?'#1f3a8a':'#fff'))+'">'+(i+1)+'</text></svg>'});
+    dots.appendChild(s);return s;
+  });
   var scoreEl=el('div',{class:'score'},'⭐ '+S.score);
   var input=el('input',{type:'text',placeholder:'Tava atbilde',autocomplete:'off',autocapitalize:'off',spellcheck:'false'});
   var fb=el('div',{class:'fb'}),hintLog=el('div'),nextBox=el('div',{class:'row'}),body=el('div');
@@ -920,13 +991,16 @@ function viewMission(){
       done=true;
       var pts=Math.max(10,100-20*hints-5*tries);
       S.score+=pts;S.answers.push(m.answer);
+      var lk=locks[S.idx].querySelector('svg');lk.setAttribute('class','lock open');lk.querySelector('text').setAttribute('fill','#fff');
+      var last0=S.idx===L.missions.length-1;
+      if(last0){S.elapsed=Date.now()-(S.t0||Date.now());saveS('f');}else{S.idx++;saveS('m',{tries:0,hints:0});S.idx--;}
       scoreEl.textContent='⭐ '+S.score;
       input.disabled=true;btnCheck.disabled=true;btnHint.disabled=true;
       fb.className='fb ok';fb.textContent='✔ Pareizi! +'+pts+' punkti. Koda fragments: '+m.answer.toUpperCase();
       var last=S.idx===L.missions.length-1;
-      nextBox.appendChild(el('button',{onclick:function(){if(last)viewFinal();else{S.idx++;viewMission();}}},last?'Atvērt seifu 🔓':'Tālāk →'));
+      nextBox.appendChild(el('button',{onclick:function(){if(last)viewFinal();else{S.idx++;viewMission();}}},last?'Atvērt seifu':'Nākamā misija'));
     }else{
-      tries++;
+      tries++;saveS('m',{tries:tries,hints:hints});
       fb.className='fb bad';
       fb.textContent='✖ Nepareizi. Mēģini vēlreiz.';
       fb.classList.remove('shake');void fb.offsetWidth;fb.classList.add('shake');
@@ -938,12 +1012,16 @@ function viewMission(){
     var t=typeof h==='function'?h():h;
     hintLog.appendChild(el('div',{class:'hint'},'💡 '+t));
     if(hints>=m.hints.length)btnHint.disabled=true;
+    saveS('m',{tries:tries,hints:hints});
   }
   input.addEventListener('keydown',function(e){if(e.key==='Enter')check();});
   app.appendChild(el('div',{class:'bar'},el('div',{},el('b',{},S.name),' · Līmenis '+L.n+': '+L.name,el('span',{id:'exits',class:'mute'},exits?' · ⤫'+exits:'')),dots,scoreEl));
   app.appendChild(el('div',{class:'card'},el('h2',{},m.icon+' Misija '+(S.idx+1)+'. '+m.title),el('p',{class:'story',html:m.story}),body));
   app.appendChild(el('div',{class:'card'},el('div',{class:'row'},input,btnCheck),fb,nextBox,el('div',{class:'row'},btnHint,el('span',{class:'mute'},'Mājiens maksā 20 punktus, kļūda — 5.')),hintLog));
   m.show(body,{input:input});
+  var cur=S.cur;S.cur=null;
+  if(cur&&cur.idx===S.idx){tries=cur.tries;for(var q=0;q<cur.hints;q++)hint();}
+  saveS('m',{tries:tries,hints:hints});
 }
 
 /* ---------- darbnīca: šifrē ziņu draugam ---------- */
@@ -1186,11 +1264,16 @@ function viewFinal(){
   var sec=Math.round(S.elapsed/1000),tm=(Math.floor(sec/60)<10?'0':'')+Math.floor(sec/60)+':'+(sec%60<10?'0':'')+(sec%60);
   var sig=signature(S.name,S.level,S.score);
   var nxt=0;for(var q=S.level+1;q<=LEVELS.length;q++)if(allowed(q)){nxt=q;break;}
-  var next=nxt?el('button',{onclick:function(){S.level=nxt;S.idx=0;S.score=0;S.answers=[];S.t0=Date.now();S.elapsed=null;viewMission();}},'Līmenis '+nxt+' →'):null;
+  var next=nxt?el('button',{onclick:function(){S.level=nxt;S.idx=0;S.score=0;S.answers=[];S.t0=Date.now();S.elapsed=null;S.cur=null;viewMission();}},'Uz līmeni '+nxt):null;
+  saveS('f');
+  var vault=el('div',{class:'vault'},el('div',{class:'inside'},el('div',{class:'mute'},'Seifa kods:'),el('div',{class:'code'},code)),
+    el('div',{class:'vdoor',html:'<svg class="wheel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#3d424b" stroke-width="8"/><circle cx="50" cy="50" r="12" fill="#3d424b"/><path d="M50 10v80M10 50h80M22 22l56 56M78 22L22 78" stroke="#3d424b" stroke-width="6" stroke-linecap="round"/></svg>'}));
+  setTimeout(function(){vault.classList.add('open');},60);
   app.appendChild(el('div',{class:'card final'},
-    el('h1',{},'🎉 Seifs atvērts!'),
+    el('span',{class:'stamp'},'IZPILDĪTS'),
+    el('h1',{},'Seifs atvērts!'),
     el('p',{class:'sub'},S.name+', līmenis '+L.n+' «'+L.name+'» ir pabeigts.'),
-    el('div',{class:'mute'},'Seifa kods:'),el('div',{class:'code'},code),
+    vault,
     el('div',{class:'brag'},
       el('div',{class:'bx'},el('div',{class:'bl'},'PUNKTI'),el('div',{class:'bn',id:'big-score'},String(S.score)),el('div',{class:'bs'},'no '+(L.missions.length*100))),
       el('div',{class:'bx'},el('div',{class:'bl'},'LAIKS'),el('div',{class:'bn',id:'big-time'},tm),el('div',{class:'bs'},'min : sek'))),
@@ -1421,7 +1504,7 @@ function route(){
   if(TEACH())viewTeacher(t);else t.innerHTML='';
 }
 window.addEventListener('hashchange',route);
-viewStart();route();
+if(TEACH()||!resume())viewStart();route();
 })();
 </script>
 </body>
